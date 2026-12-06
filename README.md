@@ -33,14 +33,7 @@ ships with TeX Live, so nothing extra has to be installed.
 - **Tectonic:** `tectonic cv/cv.tex` downloads what it needs on the first run and writes the PDF beside the source.
 - **TeX Live or MacTeX:** `cd cv && latexmk -xelatex cv.tex`
 
-```mermaid
-flowchart LR
-    TEX["cv/cv.tex<br/>cover-letter/cover-letter.tex"] --> ENGINE["XeLaTeX or LuaLaTeX<br/>Overleaf, Tectonic or latexmk"]
-    ENGINE -- "fontspec loads the fonts" --> PDF["cv.pdf<br/>cover-letter.pdf"]
-    PDF --> ATS["Recruitment system<br/>extracts the plain text"]
-    PDF --> READER["Recruiter<br/>reads the page"]
-    CI["Build workflow<br/>compiles both on every pull request<br/>and checks the letter is one page"] -. "same engine" .-> ENGINE
-```
+The build workflow compiles both files on every pull request and checks that the letter still fits on one page.
 
 > [!IMPORTANT]
 > pdfLaTeX will not compile these files. If Overleaf shows a `fontspec` error, the compiler is still set to pdfLaTeX.
